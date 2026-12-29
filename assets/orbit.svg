@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep obsidian glass base -->
+    <radialGradient id="bg" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#1e2430"/>
+      <stop offset="52%" stop-color="#101319"/>
+      <stop offset="100%" stop-color="#08090d"/>
+    </radialGradient>
+
+    <!-- Subtle top-lit squircle rim -->
+    <linearGradient id="rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#9fe6f5" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Iridescent orbital sweep (cyan -> pearl -> lavender) -->
+    <linearGradient id="orbitArc" x1="80%" y1="15%" x2="18%" y2="85%">
+      <stop offset="0%" stop-color="#e8fbff"/>
+      <stop offset="28%" stop-color="#9fe6f5"/>
+      <stop offset="68%" stop-color="#b8b5ff"/>
+      <stop offset="100%" stop-color="#9fe6f5" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- Soft ambient glow under the satellite & arc -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9fe6f5" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#b8b5ff" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#9fe6f5" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sqClip">
+      <rect x="24" y="24" width="464" height="464" rx="116"/>
+    </clipPath>
+
+    <!-- Center glass orb -->
+    <radialGradient id="core" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#2b3444"/>
+      <stop offset="65%" stop-color="#131720"/>
+      <stop offset="100%" stop-color="#0b0d12"/>
+    </radialGradient>
+
+    <!-- Luminous satellite pearl -->
+    <radialGradient id="sat" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#bef2fd"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle container -->
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#bg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="114" fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+  <!-- Ambient prismatic aura (smoothly clipped to squircle) -->
+  <g clip-path="url(#sqClip)">
+    <circle cx="348" cy="172" r="185" fill="url(#glow)"/>
+  </g>
+
+  <!-- Minimal outer track ring -->
+  <circle cx="256" cy="256" r="134" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="18"/>
+
+  <!-- Iridescent orbital arc (from bottom-left around bottom/right to upper-right) -->
+  <path d="M 155 344 A 134 134 0 1 0 351 161"
+        fill="none" stroke="url(#orbitArc)" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Inner precision hairline ring -->
+  <circle cx="256" cy="256" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="3"/>
+
+  <!-- Minimal dark-glass hub core -->
+  <circle cx="256" cy="256" r="46" fill="url(#core)" stroke="#9fe6f5" stroke-opacity="0.45" stroke-width="4"/>
+  <circle cx="244" cy="242" r="10" fill="#ffffff" fill-opacity="0.14"/>
+
+  <!-- Orbiting pearl satellite at arc head -->
+  <circle cx="351" cy="161" r="32" fill="#9fe6f5" fill-opacity="0.22"/>
+  <circle cx="351" cy="161" r="18" fill="url(#sat)"/>
+</svg>
